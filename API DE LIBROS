@@ -1,0 +1,29 @@
+API de Libros con Google Books
+
+Requisitos:
+
+pip install requests
+
+Descripción:
+
+Este proyecto consulta la API pública de Google Books y devuelve información sobre libros relacionados con una búsqueda.
+
+Archivo principal:
+
+* api.py
+
+Funcionalidades:
+
+* Buscar libros por palabra clave.
+* Obtener título.
+* Obtener autores.
+* Obtener editorial.
+* Obtener fecha de publicación.
+* Obtener URL de portada.
+* Obtener descripción.
+
+Ejemplo:
+
+python api.py
+
+La aplicación mostrará hasta 10 resultados para la búsqueda "python".
