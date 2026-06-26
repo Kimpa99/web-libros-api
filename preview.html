@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Buscador de Libros</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background:#f4f4f4;
+    margin:20px;
+}
+
+h1{
+    text-align:center;
+}
+
+form{
+    text-align:center;
+    margin-bottom:20px;
+}
+
+input{
+    padding:10px;
+    width:300px;
+}
+
+button{
+    padding:10px 20px;
+}
+
+.libro{
+    background:white;
+    padding:15px;
+    margin:15px auto;
+    max-width:800px;
+    border-radius:10px;
+    box-shadow:0 0 5px rgba(0,0,0,.2);
+}
+
+img{
+    max-width:150px;
+}
+</style>
+
+</head>
+<body>
+
+<h1>Buscador de Libros</h1>
+
+<form method="POST">
+    <input
+        type="text"
+        name="busqueda"
+        placeholder="Buscar libro..."
+        required
+    >
+    <button type="submit">Buscar</button>
+</form>
+
+{% for libro in libros %}
+<div class="libro">
+
+    <h2>{{ libro.titulo }}</h2>
+
+    {% if libro.portada %}
+        <img src="{{ libro.portada }}">
+    {% endif %}
+
+    <p><strong>Autor:</strong> {{ libro.autor }}</p>
+
+    <p><strong>Editorial:</strong> {{ libro.editorial }}</p>
+
+    <p><strong>Fecha:</strong> {{ libro.fecha_publicacion }}</p>
+
+    <p>{{ libro.descripcion }}</p>
+
+</div>
+{% endfor %}
+
+</body>
+</html>
