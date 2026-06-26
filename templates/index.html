@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Buscador de Libros</title>
+
+<style>
+
+body{
+
+    font-family:Arial,sans-serif;
+    background:#f4f4f4;
+    margin:0;
+    padding:30px;
+
+}
+
+h1{
+
+    text-align:center;
+    color:#333;
+
+}
+
+form{
+
+    text-align:center;
+    margin-bottom:30px;
+
+}
+
+input{
+
+    width:350px;
+    padding:12px;
+    border-radius:6px;
+    border:1px solid #ccc;
+
+}
+
+button{
+
+    padding:12px 25px;
+    background:#007bff;
+    color:white;
+    border:none;
+    border-radius:6px;
+    cursor:pointer;
+
+}
+
+button:hover{
+
+    background:#0056b3;
+
+}
+
+.mensaje{
+    max-width:900px;
+    margin:auto;
+    margin-bottom:20px;
+    padding:14px 18px;
+    border-radius:10px;
+    background:#fff3cd;
+    color:#856404;
+    box-shadow:0 3px 10px rgba(0,0,0,.12);
+    font-size:0.95rem;
+}
+
+.libro{
+
+    display:flex;
+    gap:20px;
+    background:white;
+    margin:auto;
+    margin-bottom:20px;
+    padding:20px;
+    max-width:900px;
+    border-radius:10px;
+    box-shadow:0 3px 10px rgba(0,0,0,.15);
+
+}
+
+img{
+
+    width:150px;
+
+}
+
+.info{
+
+    flex:1;
+
+}
+
+h2{
+
+    margin-top:0;
+
+}
+
+.section-title{
+    text-align:center;
+    color:#333;
+    margin:40px auto 20px;
+    font-size:1.6rem;
+    max-width:900px;
+}
+
+.libro{
+    display:flex;
+    flex-wrap:wrap;
+    align-items:flex-start;
+    gap:20px;
+    background:white;
+    margin:auto;
+    margin-bottom:20px;
+    padding:20px;
+    max-width:900px;
+    border-radius:10px;
+    box-shadow:0 3px 10px rgba(0,0,0,.15);
+}
+
+img{
+
+    width:150px;
+    min-width:150px;
+    border-radius:8px;
+}
+
+.info{
+
+    flex:1;
+    min-width:220px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>📚 Buscador de Libros</h1>
+
+<form method="POST">
+
+<input
+type="text"
+name="busqueda"
+placeholder="Escribe el nombre de un libro..."
+required>
+
+<button type="submit">
+Buscar
+</button>
+
+</form>
+
+{% if mensaje %}
+<p class="mensaje">{{ mensaje }}</p>
+{% endif %}
+
+{% if libros %}
+<h2 class="section-title">Resultados de búsqueda</h2>
+
+{% for libro in libros %}
+
+<div class="libro">
+
+{% if libro.portada %}
+
+<img src="{{ libro.portada }}" alt="Portada">
+
+{% endif %}
+
+<div class="info">
+
+<h2>{{ libro.titulo }}</h2>
+
+<p><b>Autor:</b> {{ libro.autor }}</p>
+
+<p><b>Editorial:</b> {{ libro.editorial }}</p>
+
+<p><b>Fecha:</b> {{ libro.fecha_publicacion }}</p>
+
+<p><b>Idioma:</b> {{ libro.idioma or 'No disponible' }}</p>
+
+<p>{{ libro.descripcion }}</p>
+
+{% if libro.preview_link or libro.info_link %}
+<p><b>Enlaces:</b>
+{% if libro.preview_link %}<a href="{{ libro.preview_link }}" target="_blank">Vista previa</a>{% endif %}
+{% if libro.preview_link and libro.info_link %} | {% endif %}
+{% if libro.info_link %}<a href="{{ libro.info_link }}" target="_blank">Más información</a>{% endif %}
+</p>
+{% endif %}
+
+</div>
+
+</div>
+
+{% endfor %}
+
+{% endif %}
+
+<h2 class="section-title">Recomendaciones</h2>
+
+{% for libro in recomendaciones %}
+
+<div class="libro">
+
+{% if libro.portada %}
+
+<img src="{{ libro.portada }}" alt="Portada">
+
+{% endif %}
+
+<div class="info">
+
+<h2>{{ libro.titulo }}</h2>
+
+<p><b>Autor:</b> {{ libro.autor }}</p>
+
+<p><b>Editorial:</b> {{ libro.editorial }}</p>
+
+<p><b>Fecha:</b> {{ libro.fecha_publicacion }}</p>
+
+<p><b>Idioma:</b> {{ libro.idioma or 'No disponible' }}</p>
+
+<p>{{ libro.descripcion }}</p>
+
+{% if libro.preview_link or libro.info_link %}
+<p><b>Enlaces:</b>
+{% if libro.preview_link %}<a href="{{ libro.preview_link }}" target="_blank">Vista previa</a>{% endif %}
+{% if libro.preview_link and libro.info_link %} | {% endif %}
+{% if libro.info_link %}<a href="{{ libro.info_link }}" target="_blank">Más información</a>{% endif %}
+</p>
+{% endif %}
+
+</div>
+
+</div>
+
+{% endfor %}
+
+</body>
+</html>
